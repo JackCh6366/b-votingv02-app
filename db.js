@@ -19,8 +19,8 @@ if (useKV) {
 }
 
 const DB_FILE = path.join(__dirname, 'data', 'polls.json');
-const POLL_KEY = shortCode => `poll:${shortCode}`;
-const INDEX_KEY = 'poll:index';
+const POLL_KEY = shortCode => `v02:poll:${shortCode}`;
+const INDEX_KEY = 'v02:poll:index';
 
 function ensureDbFile() {
   const dir = path.dirname(DB_FILE);
@@ -298,7 +298,7 @@ async function deletePoll(shortCode) {
 }
 
 // 系統全域設定（例如：管理安全鎖）
-const CONFIG_KEY = 'system:config';
+const CONFIG_KEY = 'v02:system:config';
 
 async function getSystemConfig() {
   const force = process.env.ADMIN_AUTH_FORCE === 'true';
